@@ -1,7 +1,7 @@
 ---
-import { ViewTransitions } from "astro:transitions";
 import "../styles/global.css";
 import {siteInfo} from "../consts/site-info";
+import NabBar from "@components/shared/NabBar.astro";
 
 interface Props {
     title?: string;
@@ -24,13 +24,17 @@ const {title = siteInfo.title, description= siteInfo.description, image} = Astro
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={image} />
-    
+    <style>
+        @view-transition {
+            navigation: auto
+        }
+    </style>
 
     <title>{ title }</title>
-    <ViewTransitions/>
   </head>
-  <body class="bg-slate-800 text-slate-100 m-auto max-w-3xl">
-    <main class="mt-10">
+  <body class="bg-slate-800 text-slate-100">
+    <NabBar />
+    <main class="mt-10 m-auto max-w-3xl">
         <slot />
     </main>
   </body>

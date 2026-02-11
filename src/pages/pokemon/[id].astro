@@ -2,6 +2,7 @@
 import MainLayout from "../../Layouts/MainLayout.astro";
 import type { GetStaticPaths } from "astro";
 import PokemonCard from "@components/PokemonCard.astro";
+import {Icon} from 'astro-icon/components';
 
 import type { PokemonListResponse } from "../../interfaces/pokemon-list-response";
 export const getStaticPaths = ( async () => {
@@ -25,15 +26,22 @@ const audioSrc = `https://raw.githubusercontent.com/PokeAPI/cries/main/cries/pok
 ---
 
 <MainLayout title={name}>
-    <section class="mt-10 mx-10 flex flex-col justfify-center items-center">
-        <div>
-            <a 
-                href="/"
-                class="text-blue-500"
-            >
-                Back
-            </a>
-            <h1 class="text-5xl capitalize">{name}</h1>
+    <section class="mt-10 mx-10 flex flex-col justify-center items-center">
+        <div class="flex flex-row">
+            <div>
+                <button 
+                    onclick="history.back()"
+                    class="text-blue-500"
+                >
+                    Back
+                </button>
+                <h1 class="text-5xl capitalize">{name}</h1>
+            </div>
+            
+            <button id="btn-favorite" class="ml-4 hover:animate-pulse">
+                <Icon class="hidden" name="heart-full" size={50}/>
+                <Icon name="heart-outline" size={50}/>
+            </button>
         </div>
         <PokemonCard name={name} url={url} isBig/>
         <audio controls class="mt-5">

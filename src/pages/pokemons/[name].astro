@@ -3,6 +3,9 @@ import type { GetStaticPaths } from "astro";
 import MainLayout from "../../Layouts/MainLayout.astro";
 import PokemonCard from "@components/PokemonCard.astro";
 import type { PokemonListResponse } from "@interfaces/pokemon-list-response";
+import Title from "@components/shared/Title.astro";
+import { Icon } from "astro-icon/components";
+
 export const getStaticPaths = ( async () => {
     const res = await fetch('https://pokeapi.co/api/v2/pokemon?limit=151');
     const {results} = await res.json() as PokemonListResponse;
@@ -28,13 +31,22 @@ const audioSrc = `https://raw.githubusercontent.com/PokeAPI/cries/main/cries/pok
 >
     <section class="mt-10 mx-10 flex flex-col justfify-center items-center">
         <div>
-            <a 
+            <!-- <a 
                 href="/"
                 class="text-blue-500"
             >
                 Back
-            </a>
-            <h1 class="text-5xl capitalize">{name}</h1>
+            </a> -->
+            <button
+                onclick="history.back()"
+                class="text-blue-500"
+            >
+                Back
+        </button>
+            <Title>{name}</Title>
+            <button>
+                <Icon name="heart-outline" size={50}/>
+            </button>
         </div>
         <PokemonCard name={name} url={url} isBig/>
         <audio controls class="mt-5">
