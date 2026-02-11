@@ -1,0 +1,44 @@
+---
+import type { GetStaticPaths } from "astro";
+import MainLayout from "../../Layouts/MainLayout.astro";
+import PokemonCard from "@components/PokemonCard.astro";
+import type { PokemonListResponse } from "@interfaces/pokemon-list-response";
+export const getStaticPaths = ( async ({paginate}) => {
+    const res = await fetch('https://pokeapi.co/api/v2/pokemon?limit=151');
+    const {results} = await res.json() as PokemonListResponse;
+
+    return paginate(results, {pageSize: 20});
+}) satisfies GetStaticPaths;
+
+const title = "Pokemon Static | Home";
+const { page } = Astro.props;
+console.log(page)
+---
+
+ <MainLayout title={title}>
+    <section
+		aria-label="Pokemon Listing"
+		class="grid grid-cols-1 sm:grid-cols-4 md:grid-cols-5 gap-4 mt-5"
+	>
+      {page.data.map(({name, url}) => (<PokemonCard name={name} url={url}/>))}
+    </section>
+
+    <section
+        class="flex mt-10 gap-2 items-center"
+    >
+        <a class:list={[
+            "p-2 rounded-md",
+            {'bg-blue-500 text-white' : page.url.prev},
+            {'bg-gray-600 text-gray-400' : !page.url.prev}
+        ]}
+             href={page.url.prev}>Previous</a>
+      <a class:list={[
+            "p-2 rounded-md",
+            {'bg-blue-500 text-white' : page.url.next},
+            {'bg-gray-600 text-gray-400' : !page.url.next}
+        ]}
+        href={page.url.next}>Next</a>
+        <div class="flex flex-1"></div>
+        <span class="text-xl front-bold">Page {page.currentPage}</span>
+    </section>
+ </MainLayout>

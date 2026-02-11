@@ -1,0 +1,44 @@
+---
+import MainLayout from "../../Layouts/MainLayout.astro";
+import type { GetStaticPaths } from "astro";
+import PokemonCard from "@components/PokemonCard.astro";
+
+import type { PokemonListResponse } from "../../interfaces/pokemon-list-response";
+export const getStaticPaths = ( async () => {
+    const res = await fetch('https://pokeapi.co/api/v2/pokemon?limit=151');
+    const {results} = await res.json() as PokemonListResponse;
+
+    const paths = results.map(({ name, url }) => {
+        const id = url.split('/').at(-2);
+
+        return {
+            params: { id },
+            props: { name, url }}
+    });
+
+    return paths;
+}) satisfies GetStaticPaths;
+
+const { id  } = Astro.params;
+const { name,url } = Astro.props;
+const audioSrc = `https://raw.githubusercontent.com/PokeAPI/cries/main/cries/pokemon/latest/${id}.ogg`
+---
+
+<MainLayout title={name}>
+    <section class="mt-10 mx-10 flex flex-col justfify-center items-center">
+        <div>
+            <a 
+                href="/"
+                class="text-blue-500"
+            >
+                Back
+            </a>
+            <h1 class="text-5xl capitalize">{name}</h1>
+        </div>
+        <PokemonCard name={name} url={url} isBig/>
+        <audio controls class="mt-5">
+            <source src={audioSrc} type="audio/ogg"/>
+            Your browser does not support the audio element.
+        </audio>
+    </section>
+ </MainLayout>
