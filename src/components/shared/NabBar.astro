@@ -28,16 +28,15 @@ const currentPath = Astro.url.pathname;
                 >
                     {text}
                 </a>
-                {currentPath === href ?(
-                    <div   
-                        transition:name="menu-line"
-                        class="border-b-2 border-blue-500 mx-4"
-                    />
-                ) : (
-                    <div   
-                        class="border-b-2 border-transparent mx-4"
-                    />
-                )}
+               <div
+                    transition:name="menu-line"
+                    class:list={[
+                        "border-b-2 mx-4 transition-colors duration-300",
+                        currentPath === href
+                        ? "border-blue-500"
+                        : "border-transparent"
+                    ]}
+                />
             </div>
         ))}
     </div>
