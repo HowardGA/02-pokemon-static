@@ -13,14 +13,14 @@ export const getStaticPaths = ( async ({paginate}) => {
 
 const title = "Pokemon Static | Home";
 const { page } = Astro.props;
-console.log(page)
 ---
 
  <MainLayout title={title}>
+    <div transition:name="paginated-page">
     <Title>Pokemon Paged Listing</Title>
     <section
 		aria-label="Pokemon Listing"
-		class="grid grid-cols-1 sm:grid-cols-4 md:grid-cols-5 gap-4 mt-5"
+		class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-4 mt-5"
 	>
       {page.data.map(({name, url}) => (<PokemonCard name={name} url={url}/>))}
     </section>
@@ -43,4 +43,5 @@ console.log(page)
         <div class="flex flex-1"></div>
         <span class="text-xl front-bold">Page {page.currentPage}</span>
     </section>
+    </div>
  </MainLayout>

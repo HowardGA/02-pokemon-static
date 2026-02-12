@@ -2,6 +2,7 @@
 import "../styles/global.css";
 import {siteInfo} from "../consts/site-info";
 import NabBar from "@components/shared/NabBar.astro";
+import { ViewTransitions } from "astro:transitions";
 
 interface Props {
     title?: string;
@@ -12,10 +13,11 @@ interface Props {
 const {title = siteInfo.title, description= siteInfo.description, image} = Astro.props;
 ---
 
-<html lang="en" data-astro-prefetch>
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
+    <ViewTransitions />
     <!-- SEO -->
     <meta name="description" content={description}/>
     <meta name="author" content="Howard Garcia" />
@@ -29,12 +31,11 @@ const {title = siteInfo.title, description= siteInfo.description, image} = Astro
             navigation: auto
         }
     </style>
-
     <title>{ title }</title>
   </head>
-  <body class="bg-slate-800 text-slate-100">
+  <body class="bg-slate-800 text-slate-100 flex flex-col min-h-screen">
     <NabBar />
-    <main class="mt-10 m-auto max-w-3xl">
+    <main class="mt-10 mx-auto flex-grow w-full max-w-4xl px-4">
         <slot />
     </main>
   </body>

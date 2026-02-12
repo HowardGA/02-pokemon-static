@@ -11,7 +11,7 @@ const imageSrc = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprit
 ---
 
 <a 
-    href={`/pokemon/${id}`}
+    href={`/pokemons/${name}`}
     class:list={[
         `rounded flex flex-col justify-center items-center`,
         {
@@ -20,7 +20,7 @@ const imageSrc = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprit
         ]}
 >
     <img
-        transition:name={`${name}-immage`}
+        transition:name={`${name}-image`}
         class:list={[
             {'w-86 h-86': isBig},
             {'w-22 h-22': !isBig}

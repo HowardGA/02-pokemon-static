@@ -5,6 +5,7 @@ import PokemonCard from "@components/PokemonCard.astro";
 import {Icon} from 'astro-icon/components';
 
 import type { PokemonListResponse } from "../../interfaces/pokemon-list-response";
+import Title from "@components/shared/Title.astro";
 export const getStaticPaths = ( async () => {
     const res = await fetch('https://pokeapi.co/api/v2/pokemon?limit=151');
     const {results} = await res.json() as PokemonListResponse;
@@ -35,12 +36,12 @@ const audioSrc = `https://raw.githubusercontent.com/PokeAPI/cries/main/cries/pok
                 >
                     Back
                 </button>
-                <h1 class="text-5xl capitalize">{name}</h1>
             </div>
             
-            <button id="btn-favorite" class="ml-4 hover:animate-pulse">
-                <Icon class="hidden" name="heart-full" size={50}/>
-                <Icon name="heart-outline" size={50}/>
+            <Title>{name}</Title>
+             <button id="btn-favorite" class="ml-4 hover:animate-pulse" data-name={name} data-id={id}>
+                <Icon data-full class="hidden" name="heart-full" size={50}/>
+                <Icon data-outline name="heart-outline" size={50}/>
             </button>
         </div>
         <PokemonCard name={name} url={url} isBig/>
@@ -50,3 +51,50 @@ const audioSrc = `https://raw.githubusercontent.com/PokeAPI/cries/main/cries/pok
         </audio>
     </section>
  </MainLayout>
+
+ <script>
+    interface FavoritePokemon {
+        name: string;
+        id: number;
+    }
+
+    const handlePageLoad = () => {
+        let favoritePokemon: FavoritePokemon[] = JSON.parse(localStorage.getItem('favorites') ?? '[]');
+
+        const btnFavorite = document.querySelector('#btn-favorite') as HTMLButtonElement;
+
+        if (!btnFavorite) return;
+
+        const name = btnFavorite.name;
+        const id = btnFavorite.id;
+
+        const heartOutline = btnFavorite.querySelector('[data-outline]') as HTMLElement;
+        const heartFull = btnFavorite.querySelector('[data-full]') as HTMLElement;
+
+        
+
+        const toggleFavorite = () => {
+            const isFavorite = favoritePokemon.some(fav => fav.name === name);
+
+            if (isFavorite) {
+                favoritePokemon = favoritePokemon.filter(fav => fav.name !== name);
+            } else {
+                favoritePokemon.push({
+                    id: +id,
+                    name: name
+                })
+            }
+
+            localStorage.setItem('favorites', JSON.stringify(favoritePokemon));
+        }
+
+        btnFavorite.addEventListener('click',() => {
+            heartOutline.classList.toggle('hidden');
+            heartFull.classList.toggle('hidden');
+
+            toggleFavorite();
+        });
+    };
+
+    document.addEventListener('astro:page-load', handlePageLoad);
+ </script>

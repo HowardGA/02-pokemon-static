@@ -1,4 +1,6 @@
 ---
+import { Counter } from "@components/Counter";
+import { FavoritePokemons } from "@components/FavoritePokemons";
 import Title from "@components/shared/Title.astro";
 import MainLayout from "src/Layouts/MainLayout.astro";
 
@@ -6,4 +8,7 @@ import MainLayout from "src/Layouts/MainLayout.astro";
 
 <MainLayout title="Favorites">
     <Title>Favorites</Title>
+    <FavoritePokemons 
+        client:only="solid-js"
+    />
 </MainLayout>

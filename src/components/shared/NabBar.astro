@@ -2,7 +2,8 @@
 const links = [
     {href: '/', text: 'Listing'},
     {href: '/pokemons/1', text: 'Paginated'},
-    {href: '/favorites', text: 'Favorites'}
+    {href: '/favorites', text: 'Favorites'},
+    {href: '/islands', text: 'Islands'}
 ];
 
 const currentPath = Astro.url.pathname;
@@ -29,7 +30,6 @@ const currentPath = Astro.url.pathname;
                     {text}
                 </a>
                <div
-                    transition:name="menu-line"
                     class:list={[
                         "border-b-2 mx-4 transition-colors duration-300",
                         currentPath === href
